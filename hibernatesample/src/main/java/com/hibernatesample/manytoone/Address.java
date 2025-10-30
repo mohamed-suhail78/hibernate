@@ -4,12 +4,12 @@ package com.hibernatesample.manytoone;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="addr300")
+@Table(name="address2")
 public class Address {
 	@Id
 	@GeneratedValue(strategy=GenerationType.AUTO)
 	private int Id;
-	private String addressLine1,city,state,country;
+	private String addressline1,city,state,country;
 	private int pinCode;
 	@OneToOne(cascade=CascadeType.ALL)
 	private Employee employee;

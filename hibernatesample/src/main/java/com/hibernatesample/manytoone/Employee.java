@@ -2,7 +2,7 @@ package com.hibernatesample.manytoone;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="emp300")
+@Table(name="employee2")
 public class Employee {
 	@Id
 	@GeneratedValue(strategy=GenerationType.AUTO)

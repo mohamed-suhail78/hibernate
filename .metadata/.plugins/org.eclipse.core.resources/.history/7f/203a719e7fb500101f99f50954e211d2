@@ -1,0 +1,5 @@
+package com.hibernatesample.onetoone;
+
+public class Employee {
+
+}
