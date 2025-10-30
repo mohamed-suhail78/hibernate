@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename compilation unit &apos;com.example.Leave.management.Entity.Users.java&apos; to &apos;LEAVE.java&apos;&#x0D;&#x0A;- Original project: &apos;Leave-management&apos;&#x0D;&#x0A;- Original element: &apos;com.example.Leave.management.Entity.Users.java&apos;&#x0D;&#x0A;- Renamed element: &apos;com.example.Leave.management.Entity.LEAVE.java&apos;" description="Rename compilation unit &apos;Users.java&apos;" flags="2" id="org.eclipse.jdt.ui.rename.compilationunit" input="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.example.Leave.management.Entity{Users.java" name="LEAVE.java" references="false" stamp="1753436858581" version="1.0"/>
+</session>

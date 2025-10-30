@@ -1,0 +1,5 @@
+package com.hibernatesample.onetomany;
+
+public class Hibernateutil {
+
+}

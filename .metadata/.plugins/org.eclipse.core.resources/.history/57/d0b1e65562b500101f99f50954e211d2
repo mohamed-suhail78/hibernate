@@ -1,0 +1,39 @@
+package com.hibernatesample.onetomany;
+
+	
+
+	
+	import org.hibernate.Session;
+	import org.hibernate.Transaction;
+
+	import java.time.LocalDate;
+
+	public class Main {
+	    public static void main(String[] args) {
+	        Session session = Hibernateutil.getSessionFactory().openSession();
+	        Transaction transaction = session.beginTransaction();
+
+	        // Create employee
+	        employee emp = new employee("Suhail", "IT");
+
+	        // Create leaves
+	        leave leave1 = new leave("Casual Leave", LocalDate.of(2025, 10, 25), LocalDate.of(2025, 10, 26));
+	        leave leave2 = new leave("Medical Leave", LocalDate.of(2025, 11, 5), LocalDate.of(2025, 11, 6));
+
+	        // Set relationships
+	        leave1.setEmployee(emp);
+	        leave2.setEmployee(emp);
+
+	        emp.getLeaves().add(leave1);
+	        emp.getLeaves().add(leave2);
+
+	        // Save employee (cascades to leaves)
+	        session.persist(emp);
+
+	        transaction.commit();
+	        session.close();
+
+	        System.out.println("✅ Data inserted successfully!");
+	    }
+	}
+

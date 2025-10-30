@@ -1,0 +1,35 @@
+package com.example.event.managment.parking.billing;
+
+import java.time.Duration;
+
+import org.springframework.context.event.EventListener;
+import org.springframework.stereotype.Service;
+
+import com.example.event.managment.parking.Entry.ParkingEntry;
+import com.example.event.managment.parking.Event.VehicleExitEvent;
+@Service
+public class BillingService {
+	private final BillingRecordRepository billingRecordRepository;
+
+    public BillingService(BillingRecordRepository billingRecordRepository) {
+        this.billingRecordRepository = billingRecordRepository;
+    }
+    @EventListener
+    public void handleVehicleExit(VehicleExitEvent event) {
+
+        Duration duration = Duration.between(event.entryTime(), event.exitTime());
+        double amount = Math.max(20, (duration.toMinutes() / 60.0) * 50); // ₹50/hour
+        
+        Long parkingId = event.entryId();
+        ParkingEntry entry = null;
+        
+        BillingRecord record = new BillingRecord(null, event.vehicleNumber(), amount, event.exitTime());
+        record.setParkingentry(entry);
+        
+        billingRecordRepository.save(record);
+
+        System.out.println("✅ Billed ₹" + amount + " for vehicle " + event.vehicleNumber() +
+                " from " + event.entryTime() + " to " + event.exitTime());
+    }
+}
+
